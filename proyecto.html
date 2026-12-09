@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feria del Libro - CETIS 128</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4ece6;
+            margin: 0;
+            color: #2c1a1d;
+        }
+        .menu {
+            width: 220px;
+            background-color: #691c32;
+            height: 100vh;
+            padding-top: 20px;
+            position: fixed;
+            top: 0; left: 0;
+        }
+        .menu h2 { color: #dd9a3a; text-align: center; font-size: 20px; }
+        .menu a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .menu a:hover { background-color: #8c2643; }
+        .menu-top {
+            margin-left: 220px;
+            background-color: #4a1222;
+            padding: 15px;
+            text-align: center;
+        }
+        .menu-top a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .contenido {
+            margin-left: 220px;
+            padding: 25px;
+            max-width: 900px;
+        }
+        .marco {
+            background: white;
+            border: 3px solid #691c32;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .pantalla-video {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 320px;
+            margin: 15px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 4px solid #691c32;
+            background-color: #2c1a1d;
+        }
+        .pantalla-video img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: paseDiapositivas 12s infinite;
+        }
+        .pantalla-video img:nth-child(1) { animation-delay: 0s; }
+        .pantalla-video img:nth-child(2) { animation-delay: 4s; }
+        .pantalla-video img:nth-child(3) { animation-delay: 8s; }
+        @keyframes paseDiapositivas {
+            0% { opacity: 0; transform: scale(1); }
+            10% { opacity: 1; }
+            33% { opacity: 1; transform: scale(1.08); }
+            43% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        .texto-video {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(105, 28, 50, 0.85);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .caja-audio {
+            background-color: #fbf6f2;
+            border: 2px solid #dd9a3a;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        audio {
+            width: 100%;
+            max-width: 450px;
+            margin-top: 8px;
+        }
+        @keyframes mover {
+            50% { transform: translateX(10px); }
+        }
+        .animado { animation: mover 2s infinite; color: #691c32; }
+        .transparente { background: rgba(105, 28, 50, 0.15); padding: 12px; border-radius: 5px; }
+        .opaco { background: #691c32; color: white; padding: 12px; border-radius: 5px; opacity: 0.65; transition: 0.3s; }
+        .opaco:hover { opacity: 1; }
+        .galeria {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .galeria img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .galeria img:hover {
+            transform: scale(1.1);
+        }
+        .mascara-circulo {
+            clip-path: circle(50%);
+        }
+        .mascara-hexagono {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+        .mascara-rombo {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        input, select, button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #dd9a3a;
+        }
+        button {
+            background: #691c32;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #8c2643; }
+        @media (max-width: 768px) {
+            .menu {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 10px 0;
+                text-align: center;
+            }
+            .menu a {
+                display: inline-block;
+                padding: 10px 12px;
+            }
+            .menu-top {
+                margin-left: 0;
+                padding: 10px;
+            }
+            .menu-top a {
+                margin: 5px 8px;
+                font-size: 14px;
+            }
+            .contenido {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .pantalla-video {
+                height: 220px;
+            }
+            .galeria img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <h2>CETIS 128</h2>
+        <a href="#inicio">Inicio</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#galeria">Galería</a>
+        <a href="#registro">Registro</a>
+    </div>
+
+    <div class="menu-top">
+        <a href="#inicio">Feria del Libro</a>
+        <a href="#actividades">Horarios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#registro">Inscripción</a>
+    </div>
+
+    <div class="contenido">
+
+        <div id="inicio" class="marco">
+            <h1 class="animado">Feria del Libro CETIS 128</h1>
+            <p>Bienvenidos a la gran fiesta de la lectura en el <b>CETIS 128</b>. Ven a disfrutar de intercambio de libros, talleres de escritura y conferencias.</p>
+            
+            <div class="pantalla-video">
+                <img src="libro1.jpg" alt="Escena 1">
+                <img src="libro2.jpg" alt="Escena 2">
+                <img src="libro3.jpg" alt="Escena 3">
+                <div class="texto-video">GRAN FERIA DEL LIBRO — CETIS 128</div>
+            </div>
+
+            <div class="caja-audio">
+                <b>Música de bienvenida a la Feria:</b><br>
+                <audio src="twisterium-christmas-tune-645249.mp3" controls loop></audio>
+            </div>
+        </div>
+
+        <div id="actividades" class="marco">
+            <h2>Actividades y Sede</h2>
+            <p class="transparente"><b>Lugar:</b> Explanada cívica y biblioteca del CETIS 128 (Entrada libre para alumnos y maestros).</p>
+            <p class="opaco"><b>Horario:</b> De 8:00 AM a 2:00 PM.</p>
+        </div>
+
+        <div id="galeria" class="marco">
+            <h2>Galería de Libros</h2>
+            <div class="galeria">
+                <img src="libro1.jpg" class="mascara-circulo" alt="Libro 1">
+                <img src="libro2.jpg" class="mascara-hexagono" alt="Libro 2">
+                <img src="libro3.jpg" class="mascara-rombo" alt="Libro 3">
+            </div>
+        </div>
+
+        <div id="registro" class="marco">
+            <h2>Registra tu participación</h2>
+            <form>
+                <input type="text" placeholder="Nombre completo del alumno" required>
+                <input type="text" placeholder="Especialidad y Grupo (Ej. Programación 4A)" required>
+                <select>
+                    <option>Intercambio de libros</option>
+                    <option>Concurso de lectura en voz alta</option>
+                    <option>Taller de creación literaria</option>
+                </select>
+                <button type="submit">Registrarme en la Feria</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
